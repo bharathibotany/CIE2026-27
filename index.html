@@ -9,17 +9,20 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <script>
-    (function () {
-      var APP_VERSION_QUERY = "88212";
-      try {
-        var search = window.location.search || "";
-        if (search.indexOf("v=" + APP_VERSION_QUERY) === -1 && search.indexOf("nofresh=1") === -1) {
-          var freshUrl = window.location.origin + window.location.pathname + "?v=" + APP_VERSION_QUERY + "&t=" + Date.now() + (window.location.hash || "");
-          window.location.replace(freshUrl);
-        }
-      } catch (err) {}
-    })();
-  </script>
+  (function () {
+    var APP_VERSION_QUERY = "88212";
+    try {
+      // Run only on the GitHub Pages site, never inside Apps Script's iframe.
+      if (window.top !== window.self || !/github\.io$/.test(location.hostname)) return;
+      var search = window.location.search || "";
+      if (search.indexOf("v=" + APP_VERSION_QUERY) === -1 && search.indexOf("nofresh=1") === -1) {
+        var freshUrl = window.location.origin + window.location.pathname +
+          "?v=" + APP_VERSION_QUERY + "&t=" + Date.now() + (window.location.hash || "");
+        window.location.replace(freshUrl);
+      }
+    } catch (err) {}
+  })();
+</script>
 
   <style>
     :root {
